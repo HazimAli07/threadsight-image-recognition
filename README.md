@@ -1,5 +1,7 @@
 # ThreadSight
 
+[![ThreadSight image recognition lab](docs/social-thumbnail.png)](https://hazimali07.github.io/threadsight-image-recognition/)
+
 ThreadSight compares **classical machine learning** with **deep learning** on the same clothing images. It includes trained model files, measured results, a [public interactive demo](https://hazimali07.github.io/threadsight-image-recognition/), and the full reproducible training pipeline.
 
 The [live demo](https://hazimali07.github.io/threadsight-image-recognition/) accepts a PNG, JPEG, or WebP image and shows the predictions from both models, their top three output scores, and the 28 × 28 grayscale image they actually received. It also includes real sample images from the held-out test set. In the public version, inference runs in the visitor's browser; uploaded images are not sent to a server.
@@ -14,6 +16,25 @@ The [live demo](https://hazimali07.github.io/threadsight-image-recognition/) acc
 Both results use the same official 10,000-image Fashion-MNIST test set. Checkpoint selection uses the separate validation set. Full per-class metrics and software details are in [reports/metrics.json](reports/metrics.json); interpretation and limits are in [MODEL_CARD.md](MODEL_CARD.md).
 
 The project includes dataset verification, shared preprocessing, baseline/CNN training, evaluation reports, automated tests and a browser-only inference demo. Project ownership and implementation assistance are recorded in the attribution section below.
+
+## Where the models disagree
+
+Official test-set recall by clothing class. Each class has 1,000 images.
+
+| Class | Baseline recall | CNN recall | Difference |
+| --- | ---: | ---: | ---: |
+| T-shirt/top | 76.9% | 91.7% | +14.8 pp |
+| Trouser | 94.6% | 98.1% | +3.5 pp |
+| Pullover | 72.5% | 86.9% | +14.4 pp |
+| Dress | 86.8% | 92.8% | +6.0 pp |
+| Coat | 71.0% | 84.3% | +13.3 pp |
+| Sandal | 91.5% | 98.6% | +7.1 pp |
+| Shirt | 52.9% | 65.6% | +12.7 pp |
+| Sneaker | 91.2% | 95.6% | +4.4 pp |
+| Bag | 93.8% | 98.5% | +4.7 pp |
+| Ankle boot | 94.7% | 96.7% | +2.0 pp |
+
+The CNN’s lowest recall was **Shirt (65.6%)**. Try one held-out example from that class and compare the same input in both models.
 
 ## Run the Python demo locally
 
